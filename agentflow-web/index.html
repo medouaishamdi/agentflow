@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AgentFlow &mdash; visual AI agent workflow builder</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>AgentFlow</h1>
+        <p class="tag">Chain AI steps together visually, then run the whole workflow.</p>
+      </div>
+
+      <div class="settings">
+        <label for="apiKey">Gemini API key <span class="muted">(free, no card)</span></label>
+        <input id="apiKey" type="password" placeholder="AIza... or AQ...." autocomplete="off" />
+        <p class="key-help">Get one free at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></p>
+        <label for="apiUrl">API server URL</label>
+        <input id="apiUrl" type="text" value="http://localhost:4600" />
+      </div>
+
+      <div class="palette">
+        <p class="palette-title">Add a node</p>
+        <div id="paletteButtons" class="palette-buttons"></div>
+      </div>
+
+      <div class="run-block">
+        <button id="runBtn" class="primary-btn">&#9654; Run workflow</button>
+        <button id="clearBtn" class="secondary-btn">Clear canvas</button>
+        <div id="runError" class="error-msg" hidden></div>
+      </div>
+
+      <div class="legend">
+        <p><span class="dot idle"></span> idle</p>
+        <p><span class="dot running"></span> running</p>
+        <p><span class="dot done"></span> done</p>
+        <p><span class="dot error"></span> error / skipped</p>
+      </div>
+    </aside>
+
+    <main class="canvas-wrap" id="canvasWrap">
+      <svg id="edgeLayer" class="edge-layer"></svg>
+      <div id="canvas" class="canvas"></div>
+      <p id="canvasHint" class="canvas-hint">Add an Input node to start, then chain more nodes. Click an output dot, then an input dot, to connect two nodes.</p>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

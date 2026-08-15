@@ -1,0 +1,17 @@
+{
+  "name": "agentflow-api",
+  "version": "1.0.0",
+  "description": "Visual, drag-and-drop AI agent workflow builder (like Flowise/LangFlow) — chain LLM prompts, conditions, and JSON extraction steps together and execute the graph with live per-node state streamed to the UI. Uses Google's free Gemini API.",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}
